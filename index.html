@@ -13,12 +13,13 @@ h1{font-size:clamp(32px,5vw,52px);line-height:1.05;font-weight:800;margin:28px 0
 #list a{display:flex;align-items:center;gap:16px;padding:14px;border-radius:18px;background:var(--deep);border:2px solid transparent;color:var(--ink);text-decoration:none}
 #list a:hover{border-color:var(--soft)}#list a:focus-visible{outline:3px solid var(--cr);outline-offset:3px}
 svg{flex:none;width:72px;height:72px;border-radius:12px;background:var(--bg)}
-b{display:block;font-size:20px;font-weight:800;line-height:1.2}span span{color:var(--soft);font-size:15px}
+b{display:block;word-break:keep-all;font-size:20px;font-weight:800;line-height:1.2}span span{color:var(--soft);font-size:15px}
 </style><script src="https://telegram.org/js/telegram-web-app.js"></script></head><body>
 <main><h1>Artifacts</h1><div id="list"></div></main>
 <script>
 // To add a page: put it in its own folder, then add one entry here. Newest first.
 const PAGES=[
+  {path:'xlayer/',title:'X Layer 런치패드 대시보드',note:'Dec 27, 2026',color:'#6ba3ec',icon:'M16 84H86M28 84V56M50 84V20M72 84V40'},
   {path:'seed/',title:'How $SEED works',note:'Dec 27, 2026',color:'#86efac',icon:'M50 82V46M50 54C24 54 16 38 16 22 38 22 50 34 50 54ZM50 46C50 28 62 16 86 16 86 36 72 46 50 46Z'},
 ];
 document.getElementById('list').innerHTML=PAGES.map(p=>`<a href="${p.path}"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="${p.icon}" transform="translate(12 12) scale(.76)" fill="none" stroke="${p.color}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>${p.title}</b><span>${p.note}</span></span></a>`).join('');
