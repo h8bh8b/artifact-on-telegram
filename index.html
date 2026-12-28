@@ -1,9 +1,11 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Artifacts</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;800&display=swap">
 <style>
-:root{color-scheme:dark;--bg:#0b3324;--deep:#07261a;--ink:#f4fbf6;--soft:#a9cbb8;--seed:#86efac;--cr:#ffd24a}
+:root{color-scheme:dark;--bg:#001942;--deep:#00153ab3;--ink:#f4f8ff;--soft:#a9bfe6;--seed:#86efac;--cr:#ffd24a}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.45 Figtree,system-ui,sans-serif}
+html{background:var(--bg)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(40deg,#001942 20%,#002f7c 83%)}
+body{margin:0;color:var(--ink);font:500 17px/1.45 Figtree,system-ui,sans-serif}
 main{max-width:1240px;margin:auto;padding:0 max(16px,3vw) 32px}
 h1{font-size:clamp(32px,5vw,52px);line-height:1.05;font-weight:800;margin:28px 0 18px}
 #list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
@@ -19,5 +21,5 @@ const PAGES=[
   {path:'seed/',title:'How $SEED works',note:'Dec 27, 2026',color:'#86efac',icon:'M50 82V46M50 54C24 54 16 38 16 22 38 22 50 34 50 54ZM50 46C50 28 62 16 86 16 86 36 72 46 50 46Z'},
 ];
 document.getElementById('list').innerHTML=PAGES.map(p=>`<a href="${p.path}"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="${p.icon}" transform="translate(12 12) scale(.76)" fill="none" stroke="${p.color}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>${p.title}</b><span>${p.note}</span></span></a>`).join('');
-const w=window.Telegram?.WebApp;if(w){w.ready();w.expand();try{w.setHeaderColor('#0b3324');w.setBackgroundColor('#0b3324');w.BackButton.hide()}catch{}}
+const w=window.Telegram?.WebApp;if(w){w.ready();w.expand();try{w.setHeaderColor('#002d76');w.setBackgroundColor('#001942');w.BackButton.hide()}catch{}}
 </script></body></html>
