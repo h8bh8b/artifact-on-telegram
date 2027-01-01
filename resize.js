@@ -46,7 +46,7 @@ html.wb-on{overflow:hidden}
   const item = (id, label, note, shape) => `<button type="button" role="menuitemradio" data-size="${id}"><span class="ck">✓</span><span>${label}</span>${note ? `<span class="nt">${note}</span>` : ''}${shape || ''}</button>`;
   bar.innerHTML = `<a href="${back.getAttribute('href')}">${back.textContent}</a><button type="button" class="wb-size" aria-haspopup="menu" aria-expanded="false">${T.menu}</button>
 <div class="wb-menu" role="menu" aria-label="${T.menu}" hidden>${item('normal', T.normal)}<hr>${RATIOS.map(([a, b, n]) => { const k = 16 / Math.max(a, b); return item(`${a}:${b}`, `${a}:${b}`, n, `<span class="sh"><i style="width:${Math.round(a * k)}px;height:${Math.round(b * k)}px"></i></span>`); }).join('')}</div>
-<button type="button" class="wb-full" aria-label="${T.full}" title="${T.full}" aria-pressed="false"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2v16M2 10h16M7.5 4.5 10 2l2.5 2.5M7.5 15.5 10 18l2.5-2.5M4.5 7.5 2 10l2.5 2.5M15.5 7.5 18 10l-2.5 2.5"/></svg></button>`;
+<button type="button" class="wb-full" aria-label="${T.full}" title="${T.full}" aria-pressed="false"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M7.3 1.8V7.3H1.8M12.7 1.8V7.3H18.2M7.3 18.2V12.7H1.8M12.7 18.2V12.7H18.2"/></svg></button>`;
   document.body.append(bar);
   const sizeBtn = bar.querySelector('.wb-size'), menu = bar.querySelector('.wb-menu'), fullBtn = bar.querySelector('.wb-full'), items = [...menu.querySelectorAll('button')];
 
