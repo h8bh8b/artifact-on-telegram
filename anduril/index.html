@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anduril 심층 분석 시각화 리포트</title>
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="style.css">
+<style>.back{display:inline-block;margin:0 0 12px;padding:6px 0;color:inherit;opacity:.7;font-size:14px;text-decoration:none}</style>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+<div id="dash-root">
+<a class="back" href="../">‹ 전체</a>
+<div class="ar-page" lang="ko">
+
+  <header class="ar-hero" id="top">
+    <p class="ar-eyebrow">Anduril의 공식 자료가 아닌 독립 조사 리포트, 2026년 12월 25일 기준</p>
+    <h1 class="ar-title">Anduril, 숫자로 보기</h1>
+    <p class="ar-lead" id="lead">2025년 매출 <b class="ar-n dash-skeleton" data-draw="v" data-source="revenue" data-field="usd_100m" data-where="year=2025" data-fmt="int">&nbsp;&nbsp;</b>억 달러인 비상장 방산 기업이 2026년 5월 <b class="ar-n dash-skeleton" data-draw="v" data-source="rounds" data-field="post" data-where="round=Series H" data-fmt="int">&nbsp;&nbsp;</b>억 달러 평가, 가을의 직원 주식 매각 가격으로는 <b class="ar-n dash-skeleton" data-draw="v" data-source="value_signals" data-field="low" data-where="key=tender" data-fmt="int">&nbsp;&nbsp;</b>억 달러</p>
+    <p class="ar-note">Anduril은 상장하지 않아 감사받은 재무제표가 없음. 이 페이지의 수치는 회사 발표, 언론 보도, 외부 추정을 모은 것이고 차트마다 확인 수준과 출처를 적었음. 금액 단위는 따로 적지 않으면 억 달러</p>
+
+    <div class="ar-kpis" id="kpis">
+      <div class="ar-kpi" id="kpi-revenue" data-embeddable>
+        <p class="ar-kpi-label">2025년 매출</p>
+        <p class="ar-kpi-value"><span class="dash-skeleton" data-draw="v" data-source="revenue" data-field="usd_100m" data-where="year=2025" data-fmt="int">&nbsp;&nbsp;</span><span class="ar-kpi-unit">억 달러</span></p>
+        <p class="ar-kpi-sub">전년보다 <span class="ar-n" data-draw="v" data-source="growth" data-field="pct" data-where="year=2025" data-fmt="int">&nbsp;&nbsp;</span>% 증가, 회사 확인</p>
+      </div>
+      <div class="ar-kpi" id="kpi-forecast" data-embeddable>
+        <p class="ar-kpi-label">2026년 매출 전망</p>
+        <p class="ar-kpi-value"><span class="dash-skeleton" data-draw="v" data-source="revenue" data-field="usd_100m" data-where="year=2026" data-fmt="int">&nbsp;&nbsp;</span><span class="ar-kpi-unit">억 달러</span></p>
+        <p class="ar-kpi-sub">전년보다 <span class="ar-n" data-draw="v" data-source="growth" data-field="pct" data-where="year=2026" data-fmt="int">&nbsp;&nbsp;</span>% 증가, 투자자 자료 보도</p>
+      </div>
+      <div class="ar-kpi" id="kpi-loss" data-embeddable>
+        <p class="ar-kpi-label">2026년 영업손실 전망</p>
+        <p class="ar-kpi-value"><span class="dash-skeleton" data-draw="v" data-source="pnl" data-field="value" data-where="key=op_2026" data-fmt="int">&nbsp;&nbsp;</span><span class="ar-kpi-unit">억 달러</span></p>
+        <p class="ar-kpi-sub">2025년은 약 <span class="ar-n" data-draw="v" data-source="pnl" data-field="value" data-where="key=op_2025" data-fmt="int">&nbsp;&nbsp;</span>억 달러, 보도 기준</p>
+      </div>
+      <div class="ar-kpi" id="kpi-raised" data-embeddable>
+        <p class="ar-kpi-label">누적 조달액</p>
+        <p class="ar-kpi-value"><span class="dash-skeleton" data-draw="v" data-source="raised_total" data-fmt="int">&nbsp;&nbsp;</span><span class="ar-kpi-unit">억 달러</span></p>
+        <p class="ar-kpi-sub">시드부터 Series H까지 아홉 차례</p>
+      </div>
+      <div class="ar-kpi" id="kpi-people" data-embeddable>
+        <p class="ar-kpi-label">직원 수</p>
+        <p class="ar-kpi-value"><span class="dash-skeleton" data-draw="v" data-source="headcount" data-field="employees" data-where="date=2026-11-01" data-fmt="int">&nbsp;&nbsp;</span><span class="ar-kpi-unit">명</span></p>
+        <p class="ar-kpi-sub">2026년 11월 회사 발표</p>
+      </div>
+      <div class="ar-kpi" id="kpi-ordered" data-embeddable>
+        <p class="ar-kpi-label">계약 한도 대비 실제 발주</p>
+        <p class="ar-kpi-value"><span class="dash-skeleton" data-draw="v" data-source="ordered_share" data-field="pct" data-where="key=all" data-fmt="d1">&nbsp;&nbsp;</span><span class="ar-kpi-unit">%</span></p>
+        <p class="ar-kpi-sub">한도 <span class="ar-n" data-draw="v" data-source="contract_totals" data-field="ceilings" data-where="key=all" data-fmt="int">&nbsp;&nbsp;</span>억 달러 가운데 <span class="ar-n" data-draw="v" data-source="contract_totals" data-field="ordered" data-where="key=all" data-fmt="int">&nbsp;&nbsp;</span>억 달러</p>
+      </div>
+    </div>
+  </header>
+
+  <nav class="ar-nav" aria-label="섹션 이동">
+    <a class="ar-nav-link" href="#company">회사</a>
+    <a class="ar-nav-link" href="#finance">재무</a>
+    <a class="ar-nav-link" href="#valuation">투자와 몸값</a>
+    <a class="ar-nav-link" href="#contracts">계약과 매출원</a>
+    <a class="ar-nav-link" href="#products">제품</a>
+    <a class="ar-nav-link" href="#news">2026년 사건</a>
+    <a class="ar-nav-link" href="#competition">경쟁</a>
+    <a class="ar-nav-link" href="#risks">리스크</a>
+    <a class="ar-nav-link" href="#global">해외와 한국</a>
+    <a class="ar-nav-link" href="#notes">주의할 점</a>
+  </nav>
+
+  <!-- ============================== 1. company ============================== -->
+  <section class="ar-sec" id="company">
+    <p class="ar-sec-no">1. 회사</p>
+    <h2 class="ar-h2">9년 만에 직원 약 <span class="ar-n" data-draw="v" data-source="headcount" data-field="employees" data-where="date=2026-11-01" data-fmt="int">&nbsp;&nbsp;</span>명으로 증가</h2>
+    <p class="ar-sec-lead">2017년 캘리포니아에서 출발. 투자자 돈으로 먼저 무기를 개발하고, 공통 소프트웨어 Lattice를 얹은 완제품을 미군과 국토안보부, 동맹국에 고정가로 판매.</p>
+    <div class="ar-grid">
+      <article class="ar-card" id="card-headcount" data-embeddable>
+        <h3 class="ar-card-title">직원 수, 2026년 최다 증가</h3>
+        <p class="ar-card-sub">회사가 밝힌 시점별 직원 수, 명</p>
+        <div class="ar-plot dash-skeleton" role="group" aria-label="2020년부터 2026년까지 직원 수 추이를 보여 주는 선 그래프" data-draw="c-headcount" data-source="headcount"></div>
+        <p class="ar-src">출처: <span class="ar-src-list" data-draw="src" data-source="headcount"></span></p>
+      </article>
+      <article class="ar-card" id="card-milestones" data-embeddable>
+        <h3 class="ar-card-title">연도별 성장 단계</h3>
+        <p class="ar-card-sub">연도별 주요 사건</p>
+        <ol class="ar-years" data-draw="c-milestones" data-source="milestones"></ol>
+      </article>
+      <article class="ar-card" id="card-people" data-embeddable>
+        <h3 class="ar-card-title">경영진, 창업자 그룹과 초기 입사자 중심 유지</h3>
+        <p class="ar-card-sub">2026년 12월 기준. 이사회 명단은 공개된 믿을 만한 자료가 없음.</p>
+        <div class="ar-table-wrap">
+          <table class="ar-table" data-source="people" data-row-key="name">
+            <thead><tr><th data-field="name" data-kind="key">이름</th><th data-field="role">직책</th><th data-field="note">비고</th></tr></thead>
+            <tbody data-draw="rows"></tbody>
+          </table>
+        </div>
+      </article>
+      <article class="ar-card" id="card-acquisitions" data-embeddable>
+        <h3 class="ar-card-title">인수, 빈 역량을 사서 Lattice에 붙이는 방식</h3>
+        <p class="ar-card-sub">이름이 확인되는 인수. 인수가는 모두 미공개.</p>
+        <div class="ar-table-wrap">
+          <table class="ar-table ar-table--min46" data-source="acquisitions" data-row-key="no">
+            <thead><tr><th class="ar-th-num" data-field="no">순번</th><th data-field="when" data-kind="nowrap">발표</th><th data-field="target" data-kind="key">대상</th><th data-field="capability">얻은 역량</th></tr></thead>
+            <tbody data-draw="rows"></tbody>
+          </table>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============================== 2. finance ============================== -->
+  <section class="ar-sec" id="finance">
+    <p class="ar-sec-no">2. 재무</p>
+    <h2 class="ar-h2">매출은 해마다 두 배, 손실도 동반 확대</h2>
+    <p class="ar-sec-lead">회사가 직접 확인한 매출은 2024년과 2025년뿐. 그 이전은 외부 추정이고, 2026년과 손익은 투자자 자료를 인용한 보도. 흑자 전환은 <span class="ar-n" data-draw="v" data-source="ratios" data-field="value" data-where="key=breakeven" data-fmt="plain">&nbsp;&nbsp;</span>년 무렵으로 보도됨.</p>
+    <div class="ar-grid">
+      <article class="ar-card" id="card-revenue" data-embeddable>
+        <h3 class="ar-card-title">매출, 4년 연속 두 배 안팎 증가</h3>
+        <p class="ar-card-sub">연도별 매출, 억 달러</p>
+        <ul class="ar-legend">
+          <li class="ar-legend-item"><span class="ar-sw" data-c="0"></span>회사 확인</li>
+          <li class="ar-legend-item"><span class="ar-sw"></span>외부 보도와 추정</li>
+          <li class="ar-legend-item"><span class="ar-sw ar-sw--soft" data-c="0"></span>전망</li>
+        </ul>
+        <div class="ar-plot dash-skeleton" role="group" aria-label="2020년부터 2026년 전망까지 연도별 매출 막대그래프" data-draw="c-revenue" data-source="revenue growth"></div>
+        <p class="ar-src">출처: <span class="ar-src-list" data-draw="src" data-source="revenue"></span></p>
+      </article>
+      <article class="ar-card" id="card-pnl" data-embeddable>
+        <h3 class="ar-card-title">매출 증가에도 영업손실 확대</h3>
+        <p class="ar-card-sub">2025년과 2026년 전망, 억 달러. 매출총이익과 영업비용은 외부 분석이 마진에서 역산한 값.</p>
+        <ul class="ar-legend">
+          <li class="ar-legend-item"><span class="ar-sw"></span>2025년</li>
+          <li class="ar-legend-item"><span class="ar-sw" data-c="0"></span>2026년 전망</li>
+        </ul>
+        <div class="ar-plot dash-skeleton" data-draw="c-pnl" data-source="pnl"></div>
+        <p class="ar-src">출처: <span class="ar-src-list" data-draw="src" data-source="pnl"></span></p>
+      </article>
+      <article class="ar-card ar-card--wide" id="card-ratios" data-embeddable>
+        <h3 class="ar-card-title">마진, 소프트웨어보다 제조업에 근접</h3>
+        <div class="ar-kpis">
+          <div class="ar-kpi">
+            <p class="ar-kpi-label">매출총이익률</p>
+            <p class="ar-kpi-value"><span class="dash-skeleton" data-draw="v" data-source="ratios" data-field="value" data-where="key=gm_2025" data-fmt="int">&nbsp;&nbsp;</span><span class="ar-kpi-unit">%</span></p>
+            <p class="ar-kpi-sub">2026년 전망 <span class="ar-n" data-draw="v" data-source="ratios" data-field="value" data-where="key=gm_2026" data-fmt="int">&nbsp;&nbsp;</span>%, 2030년 계획 <span class="ar-n" data-draw="v" data-source="ratios" data-field="value" data-where="key=gm_2030" data-fmt="int">&nbsp;&nbsp;</span>%. 비교 대상인 L3Harris는 <span class="ar-n" data-draw="v" data-source="ratios" data-field="value" data-where="key=gm_l3harris" data-fmt="d1">&nbsp;&nbsp;</span>%</p>
+          </div>
+          <div class="ar-kpi">
+            <p class="ar-kpi-label">영업이익률</p>
+            <p class="ar-kpi-value"><span class="dash-skeleton" data-draw="v" data-source="ratios" data-field="value" data-where="key=om_2025" data-fmt="int">&nbsp;&nbsp;</span><span class="ar-kpi-unit">%</span></p>
+            <p class="ar-kpi-sub">2026년 전망은 <span class="ar-n" data-draw="v" data-source="ratios" data-field="value" data-where="key=om_2026" data-fmt="int">&nbsp;&nbsp;</span>%. 손실률은 감소, 손실액은 증가</p>
+          </div>
+          <div class="ar-kpi">
+            <p class="ar-kpi-label">매출 대비 연구개발비</p>
+            <p class="ar-kpi-value"><span class="dash-skeleton" data-draw="v" data-source="ratios" data-field="value" data-where="key=rnd_anduril" data-fmt="int">&nbsp;&nbsp;</span><span class="ar-kpi-unit">% 초과</span></p>
+            <p class="ar-kpi-sub">미국 5대 프라임의 자체 연구개발비는 매출의 최대 <span class="ar-n" data-draw="v" data-source="ratios" data-field="value" data-where="key=rnd_primes_high" data-fmt="d1">&nbsp;&nbsp;</span>%</p>
+          </div>
+          <div class="ar-kpi">
+            <p class="ar-kpi-label">2025년 말 보유 현금</p>
+            <p class="ar-kpi-value"><span class="dash-skeleton" data-draw="v" data-source="ratios" data-field="value" data-where="key=cash_2025" data-fmt="int">&nbsp;&nbsp;</span><span class="ar-kpi-unit">억 달러</span></p>
+            <p class="ar-kpi-sub">2025년 현금 소진은 연 <span class="ar-n" data-draw="v" data-source="ratios" data-field="value" data-where="key=burn_2025" data-fmt="int">&nbsp;&nbsp;</span>억~<span class="ar-n" data-draw="v" data-source="ratios" data-field="value" data-where="key=burn_2025_high" data-fmt="int">&nbsp;&nbsp;</span>억 달러로 보도됐고, 2026년 5월에 신규 조달</p>
+          </div>
+        </div>
+        <p class="ar-src">출처: <span class="ar-src-list" data-draw="src" data-source="ratios"></span></p>
+      </article>
+      <article class="ar-card ar-card--wide" id="card-capex" data-embeddable>
+        <h3 class="ar-card-title">공장 투자, 회사 자금에 공공 지원과 정부 계약 병행</h3>
+        <p class="ar-card-sub">시설별 금액, 억 달러</p>
+        <ul class="ar-legend">
+          <li class="ar-legend-item"><span class="ar-sw" data-c="0"></span>회사 자금</li>
+          <li class="ar-legend-item"><span class="ar-sw" data-c="1"></span>주와 지방 인센티브</li>
+          <li class="ar-legend-item"><span class="ar-sw" data-c="2"></span>시설에 연동된 해군 계약(최대)</li>
+        </ul>
+        <div class="ar-plot ar-plot--short dash-skeleton" data-draw="c-capex" data-source="capex"></div>
+        <p class="ar-src">출처: <span class="ar-src-list" data-draw="src" data-source="capex"></span></p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============================== 3. valuation ============================== -->
+  <section class="ar-sec" id="valuation">
+    <p class="ar-sec-no">3. 투자와 몸값</p>
+    <h2 class="ar-h2">몸값, 9년 만에 약 <span class="ar-n" data-draw="v" data-source="valuation_multiple" data-fmt="int">&nbsp;&nbsp;</span>배, 현재는 세 가지 숫자 병존</h2>
+    <p class="ar-sec-lead">신주를 발행해 가격이 매겨진 마지막 숫자는 2026년 5월 Series H. 그보다 큰 숫자는 직원 주식 매각 가격이거나 확인되지 않은 보도. 상장 신청은 없음.</p>
+    <div class="ar-grid">
+      <article class="ar-card" id="card-valuation" data-embeddable>
+        <h3 class="ar-card-title">투자 라운드마다 기업가치 급등</h3>
+        <p class="ar-card-sub">투자 후 기업가치, 억 달러. 세로축은 로그 눈금이라 한 칸이 10배.</p>
+        <div class="ar-plot dash-skeleton" role="group" aria-label="2017년 시드부터 2026년 Series H까지 투자 후 기업가치를 로그 눈금으로 보여 주는 선 그래프" data-draw="c-valuation" data-source="rounds"></div>
+        <p class="ar-src">출처: <span class="ar-src-list" data-draw="src" data-source="rounds"></span></p>
+      </article>
+      <article class="ar-card" id="card-funding" data-embeddable>
+        <h3 class="ar-card-title">조달액, 절반 가까이가 마지막 라운드에 집중</h3>
+        <p class="ar-card-sub">라운드별 조달액, 억 달러</p>
+        <div class="ar-plot dash-skeleton" role="group" aria-label="시드부터 Series H까지 라운드별 조달액 막대그래프" data-draw="c-funding" data-source="rounds"></div>
+        <p class="ar-src">출처: <span class="ar-src-list" data-draw="src" data-source="rounds"></span></p>
+      </article>
+      <article class="ar-card" id="card-signals" data-embeddable>
+        <h3 class="ar-card-title">Series H 이후 거론된 몸값, 성격은 제각각</h3>
+        <p class="ar-card-sub">2026년에 나온 기업가치 수치, 억 달러</p>
+        <ul class="ar-legend">
+          <li class="ar-legend-item"><span class="ar-sw" data-c="0"></span>회사가 발표하거나 확인</li>
+          <li class="ar-legend-item"><span class="ar-sw ar-sw--soft" data-c="0"></span>확인되지 않은 보도와 지표</li>
+        </ul>
+        <div class="ar-plot dash-skeleton" data-draw="c-signals" data-source="value_signals"></div>
+        <p class="ar-src">출처: <span class="ar-src-list" data-draw="src" data-source="value_signals"></span></p>
+      </article>
+      <article class="ar-card" id="card-multiples" data-embeddable>
+        <h3 class="ar-card-title">매출 대비 몸값, 상장 프라임의 열 배 수준</h3>
+        <p class="ar-card-sub">기업가치 ÷ 매출, 배</p>
+        <ul class="ar-legend">
+          <li class="ar-legend-item"><span class="ar-sw" data-c="0"></span>Anduril</li>
+          <li class="ar-legend-item"><span class="ar-sw"></span>비교 대상</li>
+        </ul>
+        <div class="ar-plot dash-skeleton" data-draw="c-multiples" data-source="multiples multiples_in"></div>
+        <p class="ar-src">출처: <span class="ar-src-list" data-draw="src" data-source="multiples_in"></span></p>
+      </article>
+      <article class="ar-card ar-card--wide" id="card-mktcap" data-embeddable>
+        <h3 class="ar-card-title">직원 주식 매각 가격 기준, 이미 Northrop Grumman 상회</h3>
+        <p class="ar-card-sub">2026년 12월 하순 상장 방산업체 시가총액과 Anduril의 두 평가액, 억 달러</p>
+        <ul class="ar-legend">
+          <li class="ar-legend-item"><span class="ar-sw" data-c="0"></span>Anduril(비상장 평가)</li>
+          <li class="ar-legend-item"><span class="ar-sw"></span>상장 시가총액</li>
+        </ul>
+        <div class="ar-plot dash-skeleton" data-draw="c-mktcap" data-source="market_caps"></div>
+        <p class="ar-src">출처: <span class="ar-src-list" data-draw="src" data-source="market_caps"></span></p>
+      </article>
+      <article class="ar-card ar-card--wide" id="card-rounds" data-embeddable>
+        <h3 class="ar-card-title">라운드 진행에 따라 희석률 하락 추세</h3>
+        <p class="ar-card-sub">희석률은 조달액 ÷ 투자 후 기업가치로 계산.</p>
+        <div class="ar-table-wrap">
+          <table class="ar-table ar-table--min76" data-source="rounds" data-row-key="round">
+            <thead><tr><th data-field="round" data-kind="key">라운드</th><th data-field="when" data-kind="nowrap">시점</th><th class="ar-th-num" data-field="amount" data-fmt="d3">조달액(억 달러)</th><th class="ar-th-num" data-field="post" data-fmt="d2">투자 후 기업가치(억 달러)</th><th class="ar-th-num" data-source="dilution" data-field="pct" data-fmt="d1">희석률(%)</th><th data-field="lead">리드 투자자</th><th data-field="status">비고</th></tr></thead>
+            <tbody data-draw="rows"></tbody>
+          </table>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============================== 4. contracts ============================== -->
+  <section class="ar-sec" id="contracts">
+    <p class="ar-sec-no">4. 계약과 매출원</p>
+    <h2 class="ar-h2">헤드라인 계약액은 한도, 실제 발주는 <span class="ar-n" data-draw="v" data-source="ordered_share" data-field="pct" data-where="key=all" data-fmt="d1">&nbsp;&nbsp;</span>%</h2>
+    <p class="ar-sec-lead">공개 기록에서 보이는 돈줄은 특수작전사령부 대드론 체계, 국경 감시탑, 지휘통제 소프트웨어 Lattice. 제품별, 고객별 매출 구분은 공개된 적이 없어서 연방 지출 데이터로 가늠할 수밖에 없음.</p>
+    <div class="ar-grid">
+      <article class="ar-card ar-card--wide" id="card-ordered" data-embeddable>
+        <h3 class="ar-card-title">추적 가능한 연방 계약 한도 가운데 실제로 발주된 몫</h3>
+        <p class="ar-card-sub">2026년 12월 21일 조회 기준, 억 달러</p>
+        <div class="ar-plot ar-plot--short dash-skeleton" data-draw="c-ordered" data-source="contract_totals ordered_share"></div>
+        <p class="ar-src">출처: <span class="ar-src-list" data-draw="src" data-source="contract_totals"></span></p>
+      </article>
+      <article class="ar-card ar-card--wide" id="card-contracts" data-embeddable>
+        <h3 class="ar-card-title">최대 한도인 육군 전사 계약, 집행은 1%대</h3>
+        <p class="ar-card-sub">계약별 한도 대비 집행 비율. 숫자는 집행액 / 한도, 억 달러</p>
+        <div class="ar-plot dash-skeleton" data-draw="c-contracts" data-source="contracts contract_pct"></div>
+        <p class="ar-src">출처: <span class="ar-src-list" data-draw="src" data-source="contracts"></span></p>
+      </article>
+      <article class="ar-card" id="card-fedfy" data-embeddable>
+        <h3 class="ar-card-title">연방 계약 집행액, 2026 회계연도에 두 배 이상 급증</h3>
+        <p class="ar-card-sub">회계연도(10월~9월)별 프라임 계약 집행액, 억 달러</p>
+        <div class="ar-plot dash-skeleton" role="group" aria-label="2019 회계연도부터 2026 회계연도까지 연방 계약 집행액 막대그래프" data-draw="c-fedfy" data-source="fed_fy"></div>
+        <p class="ar-card-note">기타거래협정(OTA), 기밀 계약, 하도급은 빠져 있어 회사가 말하는 매출의 3분의 1에도 미달.</p>
+        <p class="ar-src">출처: <span class="ar-src-list" data-draw="src" data-source="fed_fy"></span></p>
+      </article>
+      <article class="ar-card" id="card-agency" data-embeddable>
+        <h3 class="ar-card-title">2026 회계연도 최대 구매자, 국경과 특수전</h3>
+        <p class="ar-card-sub">구매 기관별 집행액, 억 달러</p>
+        <div class="ar-plot dash-skeleton" data-draw="c-agency" data-source="fed_agency"></div>
+        <p class="ar-src">출처: <span class="ar-src-list" data-draw="src" data-source="fed_agency"></span></p>
+      </article>
+      <article class="ar-card" id="card-mix" data-embeddable>
+        <h3 class="ar-card-title">누적 발주, 두 계약이 3분의 2 차지</h3>
+        <p class="ar-card-sub">2019년 이후 연방 발주에서 차지하는 비중, %</p>
+        <div class="ar-plot ar-plot--short dash-skeleton" data-draw="c-mix" data-source="order_mix_full order_mix"></div>
+        <p class="ar-card-note">매출에 의미 있는 계약은 한 해 약 600건 가운데 20건 안팎이라고 회사 사장이 말함.</p>
+        <p class="ar-src">출처: <span class="ar-src-list" data-draw="src" data-source="order_mix"></span></p>
+      </article>
+      <article class="ar-card" id="card-prices" data-embeddable>
+        <h3 class="ar-card-title">내세우는 가격, 기존 무기의 몇 분의 일</h3>
+        <p class="ar-card-sub">단가 목표나 상한과 비교 대상의 가격, 만 달러. 가로축은 로그 눈금.</p>
+        <ul class="ar-legend">
+          <li class="ar-legend-item"><span class="ar-sw" data-c="0"></span>Anduril 제품</li>
+          <li class="ar-legend-item"><span class="ar-sw"></span>기존 무기</li>
+        </ul>
+        <div class="ar-plot ar-plot--short dash-skeleton" data-draw="c-prices" data-source="unit_prices"></div>
+        <p class="ar-card-note">목표치와 계약 총액을 나눈 상한이 섞여 있고, 체급이 다른 무기끼리의 비교. 계약 단가는 미공개.</p>
+        <p class="ar-src">출처: <span class="ar-src-list" data-draw="src" data-source="unit_prices"></span></p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============================== 5. products ============================== -->
+  <section class="ar-sec" id="products">
+    <p class="ar-sec-no">5. 제품과 생산</p>
+    <h2 class="ar-h2">양산 단계 제품은 일부, 큰 물량은 2027년 이후 겨냥</h2>
+    <p class="ar-sec-lead">모든 하드웨어는 Lattice라는 한 소프트웨어 위에서 움직임. 아래의 네 단계 구분은 회사의 공식 분류가 아니라, 2026년 말 보도된 상태를 바탕으로 이 리포트가 자체 구분.</p>
+    <div class="ar-grid">
+      <article class="ar-card ar-card--wide" id="card-stages" data-embeddable>
+        <h3 class="ar-card-title">제품별 진행 단계</h3>
+        <ul class="ar-legend">
+          <li class="ar-legend-item">칸이 채워진 만큼 진행:</li>
+          <li class="ar-legend-item">1 개념과 개발</li>
+          <li class="ar-legend-item">2 시제와 시험</li>
+          <li class="ar-legend-item">3 초도 생산</li>
+          <li class="ar-legend-item">4 양산과 배치</li>
+        </ul>
+        <div class="ar-plot ar-plot--tall dash-skeleton" data-draw="c-stages" data-source="products"></div>
+      </article>
+      <article class="ar-card ar-card--wide" id="card-production" data-embeddable>
+        <h3 class="ar-card-title">생산 목표 발표, 실제 납품보다 선행</h3>
+        <p class="ar-card-sub">회사가 내건 목표나 설계 능력과 2026년에 보도된 실제 상황</p>
+        <div class="ar-table-wrap">
+          <table class="ar-table ar-table--min60" data-source="production" data-row-key="product">
+            <thead><tr><th data-field="product" data-kind="key">제품</th><th data-field="target">목표 또는 설계 능력</th><th data-field="actual">보도된 실적</th><th data-field="source" data-kind="link">출처</th></tr></thead>
+            <tbody data-draw="rows"></tbody>
+          </table>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============================== 6. news ============================== -->
+  <section class="ar-sec" id="news">
+    <p class="ar-sec-no">6. 2026년 사건</p>
+    <h2 class="ar-h2">2026년, 수주 급증과 첫 차질 가시화</h2>
+    <p class="ar-sec-lead">점 하나가 사건 하나. 테두리가 있는 점은 무게가 큰 사건. 달을 누르면 목록이 그 달로 이동함.</p>
+    <div class="ar-grid">
+      <article class="ar-card ar-card--wide" id="card-events" data-embeddable>
+        <h3 class="ar-card-title">월별 주요 사건</h3>
+        <ul class="ar-legend">
+          <li class="ar-legend-item"><span class="ar-sw ar-sw--dot" data-c="0"></span>수주와 사업</li>
+          <li class="ar-legend-item"><span class="ar-sw ar-sw--dot" data-c="1"></span>자금과 몸값</li>
+          <li class="ar-legend-item"><span class="ar-sw ar-sw--dot" data-c="2"></span>제품과 시험</li>
+          <li class="ar-legend-item"><span class="ar-sw ar-sw--dot" data-c="3"></span>차질과 논란</li>
+          <li class="ar-legend-item"><span class="ar-sw ar-sw--dot" data-c="4"></span>정책과 예산</li>
+        </ul>
+        <div class="ar-plot ar-plot--tall dash-skeleton" data-draw="c-events" data-source="events2026"></div>
+      </article>
+      <article class="ar-card ar-card--wide" id="card-calendar" data-embeddable>
+        <h3 class="ar-card-title">주요 결정, 2027년에 집중</h3>
+        <p class="ar-card-sub">2026년 말 기준으로 예정된 사건</p>
+        <div class="ar-table-wrap">
+          <table class="ar-table" data-source="calendar2027" data-row-key="no">
+            <thead><tr><th data-field="when" data-kind="key">시점</th><th data-field="what">예정된 결정이나 사건</th><th data-field="source" data-kind="link">출처</th></tr></thead>
+            <tbody data-draw="rows"></tbody>
+          </table>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============================== 7. competition ============================== -->
+  <section class="ar-sec" id="competition">
+    <p class="ar-sec-no">7. 경쟁</p>
+    <h2 class="ar-h2">분야마다 다른 경쟁자, 승자를 둘 이상 남기는 국방부</h2>
+    <p class="ar-sec-lead">몸값은 프라임과 어깨를 나란히 하지만 매출은 자릿수가 다름. 스타트업 안에서는 가장 크고, 이긴 사업의 다수는 다른 업체와 나눠 가진 승리.</p>
+    <div class="ar-grid">
+      <article class="ar-card" id="card-defrev" data-embeddable>
+        <h3 class="ar-card-title">방산 매출, 아직 프라임과 자릿수 차이</h3>
+        <p class="ar-card-sub">2025년 방산 매출, 억 달러</p>
+        <div class="ar-plot dash-skeleton" data-draw="c-defrev" data-source="defense_revenue"></div>
+        <p class="ar-src">출처: <span class="ar-src-list" data-draw="src" data-source="defense_revenue"></span></p>
+      </article>
+      <article class="ar-card" id="card-startups" data-embeddable>
+        <h3 class="ar-card-title">방산 스타트업 가운데 압도적 1위</h3>
+        <p class="ar-card-sub">2026년에 발표되거나 보도된 기업가치, 억 달러</p>
+        <div class="ar-plot dash-skeleton" data-draw="c-startups" data-source="startup_values"></div>
+        <p class="ar-src">출처: <span class="ar-src-list" data-draw="src" data-source="startup_values"></span></p>
+      </article>
+      <article class="ar-card ar-card--wide" id="card-scorecard" data-embeddable>
+        <h3 class="ar-card-title">2026년 전적, 강세이나 완승은 아님</h3>
+        <p class="ar-card-sub">2026년에 결과가 나왔거나 진행 중인 주요 경쟁</p>
+        <div class="ar-table-wrap">
+          <table class="ar-table ar-table--min60" data-source="scorecard" data-row-key="program">
+            <thead><tr><th data-field="program" data-kind="key">사업</th><th data-field="result" data-kind="chip">결과</th><th data-field="detail">내용</th><th data-field="source" data-kind="link">출처</th></tr></thead>
+            <tbody data-draw="rows"></tbody>
+          </table>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============================== 8. risks ============================== -->
+  <section class="ar-sec" id="risks">
+    <p class="ar-sec-no">8. 리스크</p>
+    <h2 class="ar-h2">최대 변수, 아직 통과되지 않은 예산</h2>
+    <p class="ar-sec-lead">2026년 12월 12일의 임시예산은 2027년 3월 19일까지 정부 지출을 잠정적으로 이어 주는 데 그쳤고, 12월 20일에는 FY2027 국방수권법이 상원에서 불발. 임시예산 아래에서는 신규 양산 착수가 제한됨.</p>
+    <div class="ar-grid">
+      <article class="ar-card" id="card-budget" data-embeddable>
+        <h3 class="ar-card-title">자율 무기 예산 요청, 대부분 새 예산조정법 통과가 전제</h3>
+        <p class="ar-card-sub">FY2027 요청의 구성, %</p>
+        <ul class="ar-legend">
+          <li class="ar-legend-item"><span class="ar-sw"></span>기본 예산</li>
+          <li class="ar-legend-item"><span class="ar-sw" data-c="0"></span>새 예산조정법이 필요한 몫</li>
+        </ul>
+        <div class="ar-plot ar-plot--short dash-skeleton" data-draw="c-budget" data-source="budget budget_share"></div>
+        <p class="ar-src">출처: <span class="ar-src-list" data-draw="src" data-source="budget"></span></p>
+      </article>
+      <article class="ar-card" id="card-recon" data-embeddable>
+        <h3 class="ar-card-title">요청한 조정법 예산, 의회 결의안 반영은 일부</h3>
+        <p class="ar-card-sub">국방 의무지출, 억 달러</p>
+        <div class="ar-plot ar-plot--short dash-skeleton" data-draw="c-recon" data-source="budget_progress recon_share"></div>
+        <p class="ar-src">출처: <span class="ar-src-list" data-draw="src" data-source="budget_progress"></span></p>
+      </article>
+      <article class="ar-card" id="card-incidents" data-embeddable>
+        <h3 class="ar-card-title">문제의 양상, 시험 신뢰성에서 양산 준비로 이동</h3>
+        <p class="ar-card-sub">2025~2026년에 보도된 시험, 생산, 운용상의 문제</p>
+        <div class="ar-table-wrap">
+          <table class="ar-table" data-source="incidents" data-row-key="no">
+            <thead><tr><th data-field="when" data-kind="nowrap">시점</th><th data-field="what">보도된 내용</th><th data-field="source" data-kind="link">출처</th></tr></thead>
+            <tbody data-draw="rows"></tbody>
+          </table>
+        </div>
+        <p class="ar-card-note">회사는 여러 시험장에서 해마다 수천 건을 시험하는 가운데 나온 고립된 실패이고 모두 고쳤다는 입장.</p>
+      </article>
+      <article class="ar-card ar-card--wide" id="card-risklist">
+        <h3 class="ar-card-title">리스크, 네 갈래로 집중</h3>
+        <div class="ar-risk">
+          <ul class="ar-risk-pair">
+            <li class="ar-risk-item"><span class="ar-risk-name">예산 교착</span>Fury 첫 생산분, 순항미사일 구매, 지휘통제 체계 배치 속도가 모두 FY2027 세출에 걸려 있음. 세출은 11월 선거 뒤 새로 구성돼 2027년 1월 개원하는 의회가 다루고, 추가 조정법이 통과될 가능성은 낮다는 분석(Akin Gump)이 있음.</li>
+            <li class="ar-risk-item"><span class="ar-risk-name">고정가 계약과 동시다발 공장 건설</span>초과 비용을 회사가 떠안는 계약 구조에서 오하이오, 메릴랜드, 미시시피, 캘리포니아의 시설을 한꺼번에 짓고 있음.</li>
+          </ul>
+          <ul class="ar-risk-pair">
+            <li class="ar-risk-item"><span class="ar-risk-name">양산 검증</span>시제품을 안정적인 대량 생산으로 바꾼 실적이 아직 얇고, 로켓모터처럼 주장과 보도가 엇갈리는 사업이 있음.</li>
+            <li class="ar-risk-item"><span class="ar-risk-name">정치적 밀착</span>창업자가 국방부 미래전 연구의 공동 책임자를 맡으면서 이해충돌 소송이 제기됨. 지금까지의 보도에 회사의 불법 행위를 주장한 것은 없고, 비판은 외관과 접근권에 모여 있음.</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============================== 9. global ============================== -->
+  <section class="ar-sec" id="global">
+    <p class="ar-sec-no">9. 해외와 한국</p>
+    <h2 class="ar-h2">해외 매출의 중심은 호주와 대만, 한국은 협약 다섯 갈래에 선체 한 척</h2>
+    <p class="ar-sec-lead">회사는 해외 매출 비중을 밝힌 적 없음. 큰 해외 거래는 미국 정부를 거치는 대외군사판매나 현지 법인 계약으로 이뤄짐.</p>
+    <div class="ar-grid">
+      <article class="ar-card ar-card--wide" id="card-intl" data-embeddable>
+        <h3 class="ar-card-title">금액이 큰 해외 사업, 계약과 인도 확인은 호주와 대만뿐</h3>
+        <p class="ar-card-sub">달러 금액이 알려진 사업, 억 달러</p>
+        <ul class="ar-legend">
+          <li class="ar-legend-item"><span class="ar-sw" data-c="0"></span>인도 완료, 계약과 인도 진행 중</li>
+          <li class="ar-legend-item"><span class="ar-sw ar-sw--soft" data-c="0"></span>승인만 났거나 합작과 투자 단계</li>
+        </ul>
+        <div class="ar-plot dash-skeleton" data-draw="c-intl" data-source="intl"></div>
+      </article>
+      <article class="ar-card ar-card--wide" id="card-intl-table" data-embeddable>
+        <h3 class="ar-card-title">나라별 현황, 실물이 있는 곳과 발표만 있는 곳으로 양분</h3>
+        <div class="ar-table-wrap">
+          <table class="ar-table ar-table--min70" data-source="intl" data-row-key="country,program">
+            <thead><tr><th data-field="country" data-kind="key">나라</th><th data-field="program">핵심 사업</th><th data-field="scale">규모</th><th data-field="status">2026년 말 상태</th><th data-field="source" data-kind="link">출처</th></tr></thead>
+            <tbody data-draw="rows"></tbody>
+          </table>
+        </div>
+      </article>
+      <article class="ar-card ar-card--wide" id="card-korea" data-embeddable>
+        <h3 class="ar-card-title">한국 협력, 계약과 실물로 이어진 곳은 HD현대중공업이 유일</h3>
+        <p class="ar-card-sub">2025년 4월 한국 법인 설립 뒤 상대별 진행 단계</p>
+        <ul class="ar-legend">
+          <li class="ar-legend-item"><span class="ar-sw ar-sw--dot" data-c="0"></span>도달</li>
+          <li class="ar-legend-item"><span class="ar-sw ar-sw--dot ar-sw--off"></span>아직 없음</li>
+        </ul>
+        <div class="ar-table-wrap">
+          <table class="ar-table ar-matrix ar-table--min72" aria-label="한국 상대별 협력 진행 단계">
+            <thead><tr><th>상대</th><th class="ar-th-step">양해각서</th><th class="ar-th-step">본 합의</th><th class="ar-th-step">계약</th><th class="ar-th-step">실물과 시연</th><th class="ar-th-step">군 판매</th><th>2026년 말 상태</th></tr></thead>
+            <tbody data-draw="c-korea" data-source="korea"></tbody>
+          </table>
+        </div>
+        <p class="ar-card-note">한화나 한국항공우주산업(KAI)과의 합의는 조사에서 미발견. 2027년 2월 인도되는 울산산 무인수상함이 미 해군 사업에서 구매자를 찾는지가 다음 신호.</p>
+        <p class="ar-src">출처: <span class="ar-src-list" data-draw="src" data-source="korea"></span></p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============================== 10. notes ============================== -->
+  <section class="ar-sec" id="notes">
+    <p class="ar-sec-no">10. 주의할 점</p>
+    <h2 class="ar-h2">수치 해석 시 유의점</h2>
+    <ul class="ar-list">
+      <li class="ar-list-item">Anduril은 비상장이라 손익계산서, 재무상태표, 현금흐름표가 공개된 적 없음. 매출총이익률, 손실, 현금 수치는 유료 매체가 투자자 자료를 인용해 보도한 내용이 2차 출처를 거쳐 전달된 것.</li>
+      <li class="ar-list-item">계약 금액은 한도와 실제 집행을 구분해 읽어야 함. 여러 업체가 나눠 갖는 한도는 한 회사의 몫이 아님.</li>
+      <li class="ar-list-item">제품의 네 단계 구분과 2026년 사건의 성격 분류는 보도 내용을 바탕으로 이 리포트가 자체 부여.</li>
+      <li class="ar-list-item">이사회 명단, 주주별 지분율, 수주 잔고, 제품별 매출, 2026년 실제 손익은 미확인.</li>
+      <li class="ar-list-item">전체 서술과 약 400개의 출처 링크는 함께 전달한 보고서 파일 「Anduril 기업 심층 분석」에 있음.</li>
+    </ul>
+    <details class="ar-details" id="gaps">
+      <summary class="ar-summary">출처끼리 엇갈린 수치와 이 리포트의 판단</summary>
+      <div class="ar-details-body ar-table-wrap">
+        <table class="ar-table ar-table--min56" data-source="gaps" data-row-key="item">
+          <thead><tr><th data-field="item" data-kind="key">항목</th><th data-field="a">한쪽 수치</th><th data-field="b">다른 쪽 수치</th><th data-field="verdict">판단</th></tr></thead>
+          <tbody data-draw="rows"></tbody>
+        </table>
+      </div>
+    </details>
+    <p class="ar-foot">2026년 12월 25일 기준으로 조사. 투자 권유가 아니며, 수치마다 확인 수준이 다름.</p>
+  </section>
+</div>
+</div>
+<script src="vendor/d3.min.js"></script>
+<script src="data.js"></script>
+<script src="runtime.js"></script>
+<script src="charts.js"></script>
+<script>
+{const w=window.Telegram?.WebApp;if(w){w.ready();w.expand();try{const m=getComputedStyle(document.body).backgroundColor.match(/\d+/g),c='#'+m.slice(0,3).map(v=>(+v).toString(16).padStart(2,'0')).join('');w.setHeaderColor(c);w.setBackgroundColor(c);w.disableVerticalSwipes();w.BackButton.onClick(()=>{location.href='../'});w.BackButton.show()}catch{}}}
+</script>
+</body>
+</html>

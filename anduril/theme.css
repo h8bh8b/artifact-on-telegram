@@ -1,0 +1,26 @@
+/* 원본 대시보드 환경이 제공하던 색, 글꼴, 간격 변수를 대신하는 값 */
+:root {
+  color-scheme: light dark;
+  --color-bg: #f7f7f5; --color-panel: #ffffff; --color-fg: #1a1a19; --color-fg-muted: #62625e; --color-border-line: #e1e0db;
+  --color-ok: #1a7f4b; --color-warn: #a96500; --color-bad: #c0392b;
+  --cds-text-secondary: #62625e; --cds-border: #e1e0db; --cds-surface-popover: #ffffff; --cds-shadow-popover: 0 4px 16px rgb(0 0 0 / 14%);
+  --cds-chart-muted: #aeada6; --cds-chart-grid: #e7e6e1; --cds-chart-axis: #b9b8b1;
+  --chart-1: #2a6fdb; --chart-2: #1a9a78; --chart-3: #d9822b; --chart-4: #8657c9; --chart-5: #cf4a5c;
+  --font-anthropic-sans: system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+  --font-anthropic-serif: Georgia, "AppleMyungjo", "Noto Serif KR", "Batang", serif;
+  --cds-font-size-caption: 12px; --cds-font-size-body: 14px; --cds-font-size-heading: 16px; --cds-font-weight-medium: 550;
+  --cds-pad-lg: 16px; --cds-radius: 12px; --cds-dur-slow: 0.6s; --cds-ease-out: ease-out;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #191918; --color-panel: #232322; --color-fg: #f2f1ed; --color-fg-muted: #aaa9a2; --color-border-line: #3a3a37;
+    --color-ok: #4cc38a; --color-warn: #e5a94a; --color-bad: #f07c6e;
+    --cds-text-secondary: #aaa9a2; --cds-border: #3a3a37; --cds-surface-popover: #2c2c2a; --cds-shadow-popover: 0 4px 16px rgb(0 0 0 / 45%);
+    --cds-chart-muted: #74736d; --cds-chart-grid: #343431; --cds-chart-axis: #5c5b56;
+    --chart-1: #5b95ee; --chart-2: #3db694; --chart-3: #e79a4d; --chart-4: #a583dd; --chart-5: #e4707f;
+  }
+}
+body { margin: 0; background: var(--color-bg); }
+#dash-root { padding: 32px 24px 48px; }
+@media (max-width: 480px) { #dash-root { padding: 20px 14px 32px; } }
+.dash-skeleton { opacity: 0.4; }

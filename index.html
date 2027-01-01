@@ -1,24 +1,26 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Artifacts</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@500;700&display=swap">
 <style>
 :root{color-scheme:dark;--bg:#001942;--deep:#00153ab3;--ink:#f4f8ff;--soft:#a9bfe6;--seed:#86efac;--cr:#ffd24a}
 *{box-sizing:border-box;min-width:0}
 html{background:var(--bg)}
 body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(40deg,#001942 20%,#002f7c 83%)}
 body::after{content:"";position:fixed;inset:0;margin:auto;width:calc(100vw/10);height:calc(100vh/10);z-index:-1;pointer-events:none;opacity:.1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='24.5 24.5 40.2 32.4'%3E%3Cpath fill='%23fff' d='M24.5 24.5L30 29.5V56.9L24.5 51.7ZM32 24.5L37.6 29.5V56.9L32 51.7ZM39.3 24.5L44.9 29.5V56.9L39.3 51.7ZM46 51H64.7V56.7H46Z'/%3E%3C/svg%3E") center/contain no-repeat}
-body{margin:0;color:var(--ink);font:500 17px/1.45 Figtree,system-ui,sans-serif}
+body{margin:0;color:var(--ink);font:500 17px/1.45 "Noto Sans KR",system-ui,sans-serif}
 main{max-width:1240px;margin:auto;padding:0 max(16px,3vw) 32px}
-h1{font-size:clamp(32px,5vw,52px);line-height:1.05;font-weight:800;margin:28px 0 18px}
-#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
-#list a{display:flex;align-items:center;gap:16px;padding:14px;border-radius:18px;background:var(--deep);border:2px solid transparent;color:var(--ink);text-decoration:none}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.05;font-weight:700;margin:28px 0 18px}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px}
+#list a{display:flex;align-items:center;gap:12px;padding:14px 12px;border-radius:18px;background:var(--deep);border:2px solid transparent;color:var(--ink);text-decoration:none}
 #list a:hover{border-color:var(--soft)}#list a:focus-visible{outline:3px solid var(--cr);outline-offset:3px}
-svg{flex:none;width:72px;height:72px;border-radius:12px;background:var(--bg)}
-b{display:block;word-break:keep-all;font-size:20px;font-weight:800;line-height:1.2}span span{color:var(--soft);font-size:15px}
+svg{flex:none;width:48px;height:48px;border-radius:10px;background:var(--bg)}
+b{display:block;white-space:nowrap;font-size:clamp(17px,5.2vw,20px);font-weight:700;line-height:1.3}span span{color:var(--soft);font-size:15px}
 </style><script src="https://telegram.org/js/telegram-web-app.js"></script></head><body>
 <main><h1>Artifacts</h1><div id="list"></div></main>
 <script>
 // To add a page: put it in its own folder, then add one entry here. Newest first.
+// Titles stay on one line at one size, so keep them about as short as these.
 const PAGES=[
+  {path:'anduril/',title:'Anduril 심층 분석 리포트',note:'Dec 25, 2026',color:'#ffb86b',icon:'M14 82H86M18 64L40 44 56 56 84 22M64 22H84V42'},
   {path:'xlayer/',title:'X Layer 런치패드 대시보드',note:'Dec 27, 2026',color:'#6ba3ec',icon:'M16 84H86M28 84V56M50 84V20M72 84V40'},
   {path:'seed/',title:'How $SEED works',note:'Dec 27, 2026',color:'#86efac',icon:'M50 82V46M50 54C24 54 16 38 16 22 38 22 50 34 50 54ZM50 46C50 28 62 16 86 16 86 36 72 46 50 46Z'},
 ];
