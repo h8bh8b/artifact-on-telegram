@@ -6,7 +6,7 @@
 <title>Anduril 심층 분석 시각화 리포트</title>
 <link rel="stylesheet" href="theme.css">
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="fit.css?v=2">
+<link rel="stylesheet" href="fit.css?v=3">
 <style>.back{display:inline-block;margin:0 0 12px;padding:6px 0;color:inherit;opacity:.7;font-size:14px;text-decoration:none}</style>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 </head>
@@ -89,7 +89,7 @@
         <h3 class="ar-card-title">경영진, 창업자 그룹과 초기 입사자 중심 유지</h3>
         <p class="ar-card-sub">2026년 12월 기준. 이사회 명단은 공개된 믿을 만한 자료가 없음.</p>
         <div class="ar-table-wrap">
-          <table class="ar-table" data-source="people" data-row-key="name">
+          <table class="ar-table" data-source="people" data-row-key="name" data-faces>
             <thead><tr><th data-field="name" data-kind="key">이름</th><th data-field="role">직책</th><th data-field="note">비고</th></tr></thead>
             <tbody data-draw="rows"></tbody>
           </table>
@@ -496,9 +496,9 @@
 </div>
 </div>
 <script src="vendor/d3.min.js"></script>
-<script src="data.js"></script>
+<script src="data.js?v=2"></script>
 <script src="runtime.js?v=3"></script>
-<script src="charts.js?v=2"></script>
+<script src="charts.js?v=3"></script>
 <script>
 {const w=window.Telegram?.WebApp;if(w){w.ready();w.expand();try{const m=getComputedStyle(document.body).backgroundColor.match(/\d+/g),c='#'+m.slice(0,3).map(v=>(+v).toString(16).padStart(2,'0')).join('');w.setHeaderColor(c);w.setBackgroundColor(c);w.disableVerticalSwipes();w.BackButton.onClick(()=>{location.href='../'});w.BackButton.show()}catch{}}}
 </script>

@@ -39,3 +39,10 @@
 @media (max-width: 420px) { .ar-strip-month { font-size: 10px; } }
 [data-fill] > .ar-seg-wrap { grid-template-rows: minmax(28px, 1fr) auto; }
 [data-fill] > .ar-seg-wrap > .ar-seg { height: 100%; }
+
+/* portraits in the leadership table; on a phone the face sits above the name so the other columns keep their width */
+.ar-who { display: flex; align-items: center; gap: clamp(10px, 0.9vw, 16px); }
+.ar-face { flex: none; box-sizing: border-box; display: grid; place-items: center; width: clamp(44px, 3.8vw, 72px); height: auto; aspect-ratio: 1; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 1px var(--color-border-line); background: var(--color-bg); color: var(--color-fg-muted); }
+.ar-table[data-faces] td { vertical-align: middle; }
+.ar-table[data-faces] td:first-child { padding-left: 1px; } /* room for the ring */
+@media (max-width: 480px) { .ar-who { flex-direction: column; align-items: flex-start; gap: 5px; } .ar-table[data-faces] td { padding-top: 9px; padding-bottom: 9px; } }

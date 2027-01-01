@@ -284,6 +284,13 @@
           const chip = h('span', 'ar-chip ar-chip--' + CHIP[v]);
           chip.append(chipIcon(CHIP[v]), h('span', '', String(v)));
           td.appendChild(chip);
+        } else if (kind === 'key' && table.hasAttribute('data-faces')) {
+          // a portrait beside the name; a person without one gets their initials, so names stay on one line down the table
+          const face = h(r.photo ? 'img' : 'span', 'ar-face', r.photo ? undefined : String(v).split(' ').map((p) => p[0]).join(''));
+          if (r.photo) { face.src = r.photo; face.alt = ''; face.width = face.height = 48; } else face.setAttribute('aria-hidden', 'true');
+          const who = h('span', 'ar-who');
+          who.append(face, h('span', '', String(v)));
+          td.appendChild(who);
         } else td.textContent = fmtBy(th.dataset.fmt, v);
         tr.appendChild(td);
       });
