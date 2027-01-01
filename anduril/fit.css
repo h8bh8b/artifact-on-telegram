@@ -1,0 +1,30 @@
+/* Added for the mini app: everything follows the window width, and nothing leaves an empty slot beside it. */
+:root { --cds-font-size-caption: clamp(12px, 10.9px + 0.3vw, 16px); --cds-font-size-body: clamp(14px, 12.7px + 0.36vw, 19px); --cds-font-size-heading: clamp(16px, 14.5px + 0.42vw, 22px); }
+#dash-root { padding-left: clamp(14px, 2.2vw, 48px); padding-right: clamp(14px, 2.2vw, 48px); }
+.ar-page, .ar-lead, .ar-note, .ar-sec-lead { max-width: none; }
+.ar-title { font-size: clamp(30px, 4.2vw, 76px); }
+.ar-h2 { font-size: clamp(22px, 2.6vw, 46px); }
+
+/* number cards: 2, 3 or 6 across for six cards, 2 or 4 for four, so the last row is always full */
+.ar-kpis { container-type: normal; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(10px, 1.2vw, 22px); }
+.ar-kpi { container-type: inline-size; align-content: center; padding: clamp(12px, 1.5vw, 28px) clamp(14px, 1.6vw, 30px); }
+.ar-kpi-value { font-size: clamp(26px, 15cqi, 72px); }
+.ar-kpi-unit { font-size: clamp(13px, 6.4cqi, 26px); }
+.ar-kpi-label, .ar-kpi-sub { font-size: clamp(12px, 5.4cqi, 20px); }
+@media (min-width: 600px) { .ar-kpis:has(> :nth-child(6)) { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 760px) { .ar-kpis:not(:has(> :nth-child(5))) { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+/* nine contract meters: one column or three */
+.ar-meters--cols { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 760px) { .ar-meters--cols { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 24px; } }
+
+/* section links fill their row */
+.ar-nav-link { flex: 1 1 auto; text-align: center; white-space: nowrap; }
+@media (min-width: 600px) and (max-width: 1099px) { .ar-nav { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+
+/* a chart that was given extra height spreads its rows over it (see level() in runtime.js) */
+[data-fill]:not(.ar-table) { display: grid; }
+[data-fill]:not(.ar-table) > * { align-content: space-between; }
+@media (max-width: 420px) { .ar-strip-month { font-size: 10px; } }
+[data-fill] > .ar-seg-wrap { grid-template-rows: minmax(28px, 1fr) auto; }
+[data-fill] > .ar-seg-wrap > .ar-seg { height: 100%; }

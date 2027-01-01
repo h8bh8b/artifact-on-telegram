@@ -397,7 +397,7 @@
   // columns over ordered categories (years, rounds): one series, value on the cap
   function columns(el, cats, o) {
     const W = Math.max(240, el.clientWidth);
-    const H = W < 480 ? 236 : 286;
+    const H = (W < 480 ? 236 : 286) + (+el.dataset.grow || 0);
     const host = h('div', 'ar-svg-host');
     el.replaceChildren(host);
     const ms = measurer(host);
@@ -418,7 +418,7 @@
       .attr('text-anchor', 'end').text((t) => o.tick(t));
     const useShort = cats.some((c) => ms.w(c.label) > x.step() - 4);
     svg.append('g').selectAll('text').data(cats).join('text').attr('class', 'ar-tick').attr('x', (c, i) => x(i) + x.bandwidth() / 2).attr('y', H - mB + 17)
-      .attr('text-anchor', 'middle').text((c) => (useShort ? c.short || c.label : c.label));
+      .attr('text-anchor', 'middle').text((c) => (useShort ? (ms.w(c.short || c.label) > x.step() - 4 ? (c.short || c.label).replace(/^FY/, '') : c.short || c.label) : c.label));
     const y0 = y(0);
     cats.forEach((c, i) => {
       const bx = x(i) + (x.bandwidth() - bw) / 2;
@@ -449,7 +449,7 @@
   // a line over time, drawn point to point; linear or log
   function timeLine(el, pts, o) {
     const W = Math.max(240, el.clientWidth);
-    const H = W < 480 ? 244 : 294;
+    const H = (W < 480 ? 244 : 294) + (+el.dataset.grow || 0);
     const host = h('div', 'ar-svg-host');
     el.replaceChildren(host);
     const ms = measurer(host);
@@ -477,7 +477,7 @@
     svg.append('g').selectAll('text').data(ticks).join('text').attr('class', 'ar-tick').attr('x', mL - 6).attr('y', (t) => y(t)).attr('dy', '0.32em')
       .attr('text-anchor', 'end').text((t) => o.tick(t));
     let years = d3.utcYear.range(d3.utcYear.ceil(new Date(t0)), new Date(t1 + 1));
-    const every = Math.ceil((years.length * 40) / (W - mL - mR));
+    const every = years.length > 1 ? Math.ceil((ms.w('2026') + 10) / (x(years[1]) - x(years[0]))) : 1;
     years = years.filter((d, i) => i % Math.max(1, every) === 0);
     svg.append('g').selectAll('text').data(years).join('text').attr('class', 'ar-tick').attr('x', (d) => x(d)).attr('y', H - mB + 17)
       .attr('text-anchor', 'middle').text((d) => d.getUTCFullYear());

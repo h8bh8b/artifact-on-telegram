@@ -36,8 +36,45 @@
     });
   }
   function runAll() {
+    document.querySelectorAll('.ar-grid [data-grow], .ar-grid [data-fill]').forEach((el) => {
+      delete el.dataset.grow; delete el.dataset.fill; el.style.minHeight = el.style.height = '';
+    });
     listeners.forEach((fn) => fn());
     draws.forEach((fn, name) => run(name));
+    level();
+  }
+
+  // Cards sit in two columns on a wide window. The shorter column's charts and tables grow until both end on one line.
+  function level() {
+    const groups = [];
+    document.querySelectorAll('.ar-grid').forEach((grid) => {
+      let g = [];
+      [...grid.children].forEach((card) => {
+        if (card.classList.contains('ar-card--wide')) { groups.push(g); g = []; } else g.push(card);
+      });
+      groups.push(g);
+    });
+    const redraw = new Set();
+    groups.map((g) => {
+      const cols = new Map();
+      g.forEach((card) => {
+        const r = card.getBoundingClientRect(), k = Math.round(r.left), c = cols.get(k) || { cards: [], end: 0 };
+        c.cards.push(card); c.end = Math.max(c.end, r.bottom); cols.set(k, c);
+      });
+      if (cols.size < 2) return [];
+      const end = Math.max(...[...cols.values()].map((c) => c.end));
+      return [...cols.values()].filter((c) => end - c.end > 1).map((c) => {
+        const all = c.cards.flatMap((card) => { const el = card.querySelector('.ar-plot') || card.querySelector('.ar-table') || card.querySelector('[data-draw]'); return el ? [el] : []; });
+        const svg = all.filter((el) => el.querySelector('.ar-svg'));
+        const els = svg.length ? svg : all;
+        return { els, add: Math.floor((end - c.end - 0.5) / (els.length || 1)) };
+      });
+    }).flat().map(({ els, add }) => els.map((el) => [el, add, el.getBoundingClientRect().height])).flat().forEach(([el, add, height]) => {
+      if (el.querySelector('.ar-svg')) { el.dataset.grow = add; redraw.add(el.dataset.draw); return; }
+      el.dataset.fill = '';
+      el.style[el.classList.contains('ar-table') ? 'height' : 'minHeight'] = height + add + 'px';
+    });
+    redraw.forEach((name) => run(name));
   }
 
   window.dash = {
