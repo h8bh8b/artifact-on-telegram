@@ -28,7 +28,7 @@ body{margin:0;background:var(--color-bg)}
 <meta name="dash-one-writer">
 <meta name="dash-form" content="dashboard">
 <style>
-.xl{font-family:var(--font-anthropic-sans);color:var(--color-fg);font-size:var(--cds-font-size-body);display:grid;gap:var(--cds-gap-xl);word-break:keep-all;overflow-wrap:anywhere}
+.xl{font-family:var(--font-anthropic-sans);color:var(--color-fg);font-size:var(--cds-font-size-body);display:flex;flex-direction:column;gap:var(--cds-gap-xl);word-break:keep-all;overflow-wrap:anywhere}
 .xl>*,.xl section>*{min-width:0}
 .xl h1{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);margin:0 0 6px}
 .xl h2{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0}
@@ -36,7 +36,9 @@ body{margin:0;background:var(--color-bg)}
 .xl-sub{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
 .xl-lead{max-width:68ch;margin-top:var(--cds-gap-md)!important}
 .xl-lead b,.xl-find b{font-weight:var(--cds-font-weight-medium);font-variant-numeric:tabular-nums}
-.xl-tabs{display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid var(--color-border-line)}
+/* sticks right under the 40px menu bar; without the bar (?frame=1 has no --wb-top) it sticks to the top edge */
+.xl-tabs{position:sticky;top:calc(var(--wb-top,-40px) + 40px);z-index:5;background:var(--color-bg);display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid var(--color-border-line)}
+.xl section{scroll-margin-top:48px}
 .xl-tabs button{all:unset;cursor:pointer;white-space:nowrap;padding:8px 12px;color:var(--color-fg-muted);border-bottom:2px solid transparent;margin-bottom:-1px}
 .xl-tabs button[aria-selected=true]{color:var(--color-fg);border-color:var(--color-fg);font-weight:var(--cds-font-weight-medium)}
 .xl-tabs button:focus-visible,.xl-th button:focus-visible{outline:2px solid var(--color-fg);outline-offset:-2px}
@@ -341,7 +343,9 @@ body{margin:0;background:var(--color-bg)}
 
   const tabs = ['overview', 'vect', 'ignix', 'quality', 'tokens'];
   const open = (id) => { tabs.forEach((t) => all('#' + t).forEach((s) => { s.hidden = t !== id; })); all('.xl-tabs button').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === id))); };
-  all('.xl-tabs button').forEach((b) => b.addEventListener('click', () => { open(b.dataset.tab); dash.setLink(b.dataset.tab); }));
+  // scrolled down: bring the new tab's first line back to just under the stuck tabs; never scrolls further down
+  const toStart = (id) => { const nav = all('.xl-tabs')[0], sec = all('#' + id)[0], up = sec.getBoundingClientRect().top - nav.getBoundingClientRect().bottom - parseFloat(getComputedStyle(nav.parentElement).rowGap); if (up < 0) window.scrollBy(0, up); };
+  all('.xl-tabs button').forEach((b) => b.addEventListener('click', () => { open(b.dataset.tab); dash.setLink(b.dataset.tab); toStart(b.dataset.tab); }));
   const at = location.hash.slice(1); if (tabs.includes(at)) open(at);
   let was = null;
   window.addEventListener('beforeprint', () => { was = was || tabs.find((t) => [...all('#' + t)].some((s) => !s.hidden)); tabs.forEach((t) => all('#' + t).forEach((s) => { s.hidden = false; })); });
