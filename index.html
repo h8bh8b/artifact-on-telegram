@@ -26,5 +26,5 @@ const PAGES=[
   {path:'seed/',title:'How $SEED works',note:'Dec 27, 2026',logo:'logos/seed.svg',round:true},
 ];
 document.getElementById('list').innerHTML=PAGES.map(p=>`<a href="${p.path}"><i${p.round?'':' class="ring"'}><img src="${p.logo}" alt=""></i><span><b>${p.title}</b><span>${p.note}</span></span></a>`).join('');
-const w=window.Telegram?.WebApp;if(w){w.ready();w.expand();try{w.setHeaderColor('#002d76');w.setBackgroundColor('#001942');w.BackButton.hide()}catch{}}
+const w=window.Telegram?.WebApp;if(w){w.ready();w.expand();try{w.setHeaderColor('#002d76');w.setBackgroundColor('#001942');w.BackButton.hide();if(w.isFullscreen)w.exitFullscreen()}catch{}}
 </script></body></html>
