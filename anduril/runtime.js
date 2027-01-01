@@ -100,4 +100,26 @@
     // 막대 안 글자색은 배경색에 맞춰 계산되므로 테마가 바뀌면 다시 그림
     matchMedia('(prefers-color-scheme: dark)').addEventListener('change', runAll);
   });
+
+  // Section tabs: marks the section being read and keeps its tab in view when the row is wider than the window.
+  document.addEventListener('DOMContentLoaded', () => {
+    const nav = document.querySelector('.ar-nav');
+    const tabs = [...nav.querySelectorAll('.ar-nav-link')].map((a) => ({ a, sec: document.querySelector(a.getAttribute('href')) }));
+    let now = null, frame = 0;
+    const mark = () => {
+      frame = 0;
+      const line = nav.getBoundingClientRect().bottom + 40, page = document.documentElement;
+      const end = scrollY > 0 && scrollY + innerHeight >= page.scrollHeight - 2;
+      const t = end ? tabs[tabs.length - 1] : tabs.filter((x) => x.sec.getBoundingClientRect().top <= line).pop();
+      if (t === now) return;
+      now?.a.removeAttribute('aria-current');
+      now = t;
+      t?.a.setAttribute('aria-current', 'true');
+      nav.scrollTo({ left: t ? t.a.offsetLeft - (nav.clientWidth - t.a.offsetWidth) / 2 : 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    };
+    const ask = () => { frame = frame || requestAnimationFrame(mark); };
+    addEventListener('scroll', ask, { passive: true });
+    addEventListener('resize', ask);
+    new ResizeObserver(ask).observe(document.getElementById('dash-root'));
+  });
 })();

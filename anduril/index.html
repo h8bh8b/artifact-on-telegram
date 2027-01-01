@@ -6,7 +6,7 @@
 <title>Anduril 심층 분석 시각화 리포트</title>
 <link rel="stylesheet" href="theme.css">
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="fit.css?v=1">
+<link rel="stylesheet" href="fit.css?v=2">
 <style>.back{display:inline-block;margin:0 0 12px;padding:6px 0;color:inherit;opacity:.7;font-size:14px;text-decoration:none}</style>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 </head>
@@ -56,16 +56,16 @@
   </header>
 
   <nav class="ar-nav" aria-label="섹션 이동">
-    <a class="ar-nav-link" href="#company">회사</a>
-    <a class="ar-nav-link" href="#finance">재무</a>
-    <a class="ar-nav-link" href="#valuation">투자와 몸값</a>
-    <a class="ar-nav-link" href="#contracts">계약과 매출원</a>
-    <a class="ar-nav-link" href="#products">제품</a>
-    <a class="ar-nav-link" href="#news">2026년 사건</a>
-    <a class="ar-nav-link" href="#competition">경쟁</a>
-    <a class="ar-nav-link" href="#risks">리스크</a>
-    <a class="ar-nav-link" href="#global">해외와 한국</a>
-    <a class="ar-nav-link" href="#notes">주의할 점</a>
+    <a class="ar-nav-link" href="#company">1. 회사</a>
+    <a class="ar-nav-link" href="#finance">2. 재무</a>
+    <a class="ar-nav-link" href="#valuation">3. 투자와 몸값</a>
+    <a class="ar-nav-link" href="#contracts">4. 계약과 매출원</a>
+    <a class="ar-nav-link" href="#products">5. 제품과 생산</a>
+    <a class="ar-nav-link" href="#news">6. 2026년 사건</a>
+    <a class="ar-nav-link" href="#competition">7. 경쟁</a>
+    <a class="ar-nav-link" href="#risks">8. 리스크</a>
+    <a class="ar-nav-link" href="#global">9. 해외와 한국</a>
+    <a class="ar-nav-link" href="#notes">10. 주의할 점</a>
   </nav>
 
   <!-- ============================== 1. company ============================== -->
@@ -497,7 +497,7 @@
 </div>
 <script src="vendor/d3.min.js"></script>
 <script src="data.js"></script>
-<script src="runtime.js?v=2"></script>
+<script src="runtime.js?v=3"></script>
 <script src="charts.js?v=2"></script>
 <script>
 {const w=window.Telegram?.WebApp;if(w){w.ready();w.expand();try{const m=getComputedStyle(document.body).backgroundColor.match(/\d+/g),c='#'+m.slice(0,3).map(v=>(+v).toString(16).padStart(2,'0')).join('');w.setHeaderColor(c);w.setBackgroundColor(c);w.disableVerticalSwipes();w.BackButton.onClick(()=>{location.href='../'});w.BackButton.show()}catch{}}}

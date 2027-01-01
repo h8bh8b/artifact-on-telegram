@@ -1,6 +1,7 @@
 /* Added for the mini app: everything follows the window width, and nothing leaves an empty slot beside it. */
 :root { --cds-font-size-caption: clamp(12px, 10.9px + 0.3vw, 16px); --cds-font-size-body: clamp(14px, 12.7px + 0.36vw, 19px); --cds-font-size-heading: clamp(16px, 14.5px + 0.42vw, 22px); }
-#dash-root { padding-left: clamp(14px, 2.2vw, 48px); padding-right: clamp(14px, 2.2vw, 48px); }
+:root { --side: clamp(14px, 2.2vw, 48px); }
+#dash-root { padding-left: var(--side); padding-right: var(--side); }
 .ar-page, .ar-lead, .ar-note, .ar-sec-lead { max-width: none; }
 .ar-title { font-size: clamp(30px, 4.2vw, 76px); }
 .ar-h2 { font-size: clamp(22px, 2.6vw, 46px); }
@@ -18,9 +19,19 @@
 .ar-meters--cols { grid-template-columns: minmax(0, 1fr); }
 @media (min-width: 760px) { .ar-meters--cols { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 24px; } }
 
-/* section links fill their row */
-.ar-nav-link { flex: 1 1 auto; text-align: center; white-space: nowrap; }
-@media (min-width: 600px) and (max-width: 1099px) { .ar-nav { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+/* section tabs: stuck right under the 40px menu bar; without the bar (?frame=1 has no --wb-top) they stick to the top edge.
+   The page is a flex column because a sticky grid item cannot leave its own row. */
+.ar-page { display: flex; flex-direction: column; }
+.ar-page > * { min-width: 0; }
+.ar-nav { --tabs-h: 42px; position: sticky; top: calc(var(--wb-top, -40px) + 40px); z-index: 10; flex: none; flex-wrap: nowrap; gap: 0; height: var(--tabs-h); margin: 0 calc(-1 * var(--side)); padding: 0 calc(var(--side) - 10px); overflow-x: auto; scrollbar-width: none; background: var(--color-bg); border-bottom: 1px solid var(--color-border-line); }
+.ar-nav::-webkit-scrollbar { display: none; }
+.ar-nav-link { flex: 1 0 auto; display: flex; align-items: center; justify-content: center; padding: 0 10px; border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: none; color: var(--color-fg-muted); white-space: nowrap; }
+.ar-nav-link:hover { color: var(--color-fg); }
+.ar-nav-link[aria-current] { color: var(--color-fg); border-color: var(--color-fg); font-weight: var(--cds-font-weight-medium); }
+.ar-nav-link:focus-visible { outline: 2px solid var(--color-fg); outline-offset: -2px; }
+.ar-sec { scroll-margin-top: 52px; }
+/* the tabs carry the section's number and name; on paper there are no tabs, so the line above the title comes back */
+@media screen { .ar-sec-no { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .ar-sec { position: relative; } }
 
 /* a chart that was given extra height spreads its rows over it (see level() in runtime.js) */
 [data-fill]:not(.ar-table) { display: grid; }
